@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lighthouse-insights-copilot
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: lighthouse-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: LIGHTHOUSE_MODE
+        value: production
+      - key: LIGHTHOUSE_SECRET
+        generateValue: true
+      - key: LIGHTHOUSE_EVENT_KEY
+        generateValue: true
+      - key: LIGHTHOUSE_CODE_RAO
+        sync: false
+      - key: LIGHTHOUSE_CODE_MANAGER_A
+        sync: false
+      - key: LIGHTHOUSE_CODE_MANAGER_B
+        sync: false
+      - key: LIGHTHOUSE_CODE_MANAGER_C
+        sync: false

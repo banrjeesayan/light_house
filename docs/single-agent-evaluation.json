@@ -1,0 +1,197 @@
+[
+  {
+    "question": "Show net sales for last month compared with the previous month, weekends only, by cashier.",
+    "role": "manager",
+    "model": "Gemini · gemini-3.5-flash-lite",
+    "single_agent": {
+      "metric": "sales",
+      "stores": [
+        "B"
+      ],
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "prior_start": "2026-09-01",
+      "prior_end": "2026-10-01",
+      "weekend": true,
+      "group": "cashier",
+      "parts": [
+        "cashier",
+        "day",
+        "daily",
+        "tie_out"
+      ]
+    },
+    "differences": {
+      "start": {
+        "single_agent": "2026-10-01",
+        "verified": "2026-11-01"
+      },
+      "end": {
+        "single_agent": "2026-11-01",
+        "verified": "2026-12-01"
+      },
+      "prior_start": {
+        "single_agent": "2026-09-01",
+        "verified": "2026-10-01"
+      },
+      "prior_end": {
+        "single_agent": "2026-10-01",
+        "verified": "2026-11-01"
+      },
+      "parts": {
+        "single_agent": [
+          "cashier",
+          "day",
+          "daily",
+          "tie_out"
+        ],
+        "verified": [
+          "cashier",
+          "daily",
+          "tie_out"
+        ]
+      }
+    },
+    "verified_workflow": {
+      "plan": {
+        "metric": "sales",
+        "stores": [
+          "B"
+        ],
+        "start": "2026-11-01",
+        "end": "2026-12-01",
+        "prior_start": "2026-10-01",
+        "prior_end": "2026-11-01",
+        "weekend": true,
+        "group": "cashier",
+        "parts": [
+          "cashier",
+          "daily",
+          "tie_out"
+        ]
+      },
+      "value": 72711.59,
+      "previous": 70408.46,
+      "tie_out": "matched",
+      "query_parts": [
+        "cashier",
+        "daily",
+        "tie_out"
+      ],
+      "analysis_worker": "Gemini · gemini-3.5-flash-lite",
+      "progress": {
+        "query_writer": "The query writer drafted 3 statements using Gemini · gemini-3.5-flash-lite.",
+        "query_verifier": "The query verifier reviewed the draft using Gemini · gemini-3.5-flash-lite.",
+        "query_revised": "Used checked templates for 1 rejected or missing statements."
+      }
+    }
+  },
+  {
+    "question": "Why did gross margin drop last week at Stores A and B? Compare it with the week before, by store.",
+    "role": "owner",
+    "model": "Gemini · gemini-3.5-flash-lite",
+    "single_agent": {
+      "metric": "margin",
+      "stores": [
+        "A",
+        "B"
+      ],
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "prior_start": "2026-11-16",
+      "prior_end": "2026-11-23",
+      "weekend": false,
+      "group": "store",
+      "parts": [
+        "store",
+        "category",
+        "product",
+        "cashier",
+        "supplier_cost",
+        "daily",
+        "tie_out"
+      ]
+    },
+    "differences": {}
+  },
+  {
+    "question": "Compare returns this financial year with its preceding period for Store C, by product.",
+    "role": "owner",
+    "model": "Gemini · gemini-3.5-flash-lite",
+    "single_agent": {
+      "metric": "returns",
+      "stores": [
+        "C"
+      ],
+      "start": "2026-04-01",
+      "end": "2026-12-01",
+      "prior_start": "2025-08-01",
+      "prior_end": "2026-04-01",
+      "weekend": false,
+      "group": "product",
+      "parts": [
+        "store",
+        "category",
+        "product",
+        "cashier",
+        "day",
+        "daily",
+        "tie_out"
+      ]
+    },
+    "differences": {
+      "prior_start": {
+        "single_agent": "2025-08-01",
+        "verified": "2025-07-31"
+      },
+      "parts": {
+        "single_agent": [
+          "store",
+          "category",
+          "product",
+          "cashier",
+          "day",
+          "daily",
+          "tie_out"
+        ],
+        "verified": [
+          "product",
+          "daily",
+          "tie_out"
+        ]
+      }
+    },
+    "verified_workflow": {
+      "plan": {
+        "metric": "returns",
+        "stores": [
+          "C"
+        ],
+        "start": "2026-04-01",
+        "end": "2026-12-01",
+        "prior_start": "2025-07-31",
+        "prior_end": "2026-04-01",
+        "weekend": false,
+        "group": "product",
+        "parts": [
+          "product",
+          "daily",
+          "tie_out"
+        ]
+      },
+      "value": 365,
+      "previous": 189,
+      "tie_out": "needs review",
+      "query_parts": [
+        "product",
+        "daily",
+        "tie_out"
+      ],
+      "analysis_worker": "Gemini · gemini-3.5-flash-lite",
+      "progress": {
+        "query_writer": "The query writer drafted 3 statements using Gemini · gemini-3.5-flash-lite.",
+        "query_verifier": "The query verifier reviewed the draft using Gemini · gemini-3.5-flash-lite."
+      }
+    }
+  }
+]
